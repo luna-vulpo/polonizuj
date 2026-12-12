@@ -1,4 +1,4 @@
-# Bralczykuj
+# Polonizuj
 
 Plugin Claude Code do redakcji polskiego tekstu. Rdzeniem jest [Miodkuj](https://github.com/bartekpucek/miodkuj) Bartka Pucka; na wierzchu leży czternaście reguł nadrzędnych, które wygrywają z Miodkujem przy każdej sprzeczności.
 
@@ -7,23 +7,23 @@ Reguły powstały przy redakcji tekstów interfejsu, pomocy i dokumentów aplika
 ## Instalacja
 
 ```
-/plugin marketplace add luna-vulpo/bralczykuj
-/plugin install bralczykuj@bralczykuj
+/plugin marketplace add luna-vulpo/polonizuj
+/plugin install polonizuj@polonizuj
 ```
 
 ## Użycie
 
-- `/bralczykuj <tekst albo plik>`: poprawiony tekst, bez listy zmian.
-- `/bralczykuj-audyt <tekst albo plik>`: wady z cytatem, wagą i kierunkiem poprawki, bez przepisywania.
-- Albo zwykła prośba: „bralczykuj”, „popraw styl”, „usuń slop”.
+- `/polonizuj <tekst albo plik>`: poprawiony tekst, bez listy zmian.
+- `/polonizuj-audyt <tekst albo plik>`: wady z cytatem, wagą i kierunkiem poprawki, bez przepisywania.
+- Albo zwykła prośba: „polonizuj”, „popraw styl”, „usuń slop”.
 
 ## Style (od 1.1.0)
 
 Styl dopasowuje reguły nadrzędne do przeznaczenia tekstu: `interfejs`, `instruktarz`, `urzędowy`, `dokumentacja`, `ogólny`.
 
 ```
-/bralczykuj styl=interfejs limit=40 <tekst>
-/bralczykuj-audyt styl=urzędowy forma=państwo <tekst>
+/polonizuj styl=interfejs limit=40 <tekst>
+/polonizuj-audyt styl=urzędowy forma=państwo <tekst>
 ```
 
 Bez `styl=` styl zostaje rozpoznany z tekstu albo prośby („w stylu urzędowym”); przy niepewności działa `ogólny`, czyli zachowanie 1.0.0. Macierz reguł i profile: `references/style.md`.
@@ -51,17 +51,17 @@ Przykłady, wyjątki i lista kontrolna znajdują się w `references/nadpisania.m
 
 ```
 .claude-plugin/marketplace.json
-plugins/bralczykuj/
+plugins/polonizuj/
   .claude-plugin/plugin.json
-  commands/bralczykuj.md, bralczykuj-audyt.md
-  skills/bralczykuj/SKILL.md
-  skills/bralczykuj/references/nadpisania.md     reguły nadrzędne
-  skills/bralczykuj/references/style.md          style i macierz reguł
-  skills/bralczykuj/references/*.md              pliki Miodkuja 2.1.1 bez zmian
+  commands/polonizuj.md, polonizuj-audyt.md
+  skills/polonizuj/SKILL.md
+  skills/polonizuj/references/nadpisania.md     reguły nadrzędne
+  skills/polonizuj/references/style.md          style i macierz reguł
+  skills/polonizuj/references/*.md              pliki Miodkuja 2.1.1 bez zmian
 ```
 
 ## Licencja
 
 MIT. Pliki `eval.md`, `examples.md`, `plain-polish.md`, `polish-patterns.md`, `registers.md` i `voice-calibration.md` pochodzą bez zmian z Miodkuja 2.1.1 (MIT, Bartek Pucek).
 
-Plugin współpracuje z [stop-slop-plus](https://github.com/luna-vulpo/stop-slop-plus), który przy polskim tekście oddaje pracę Bralczykujowi.
+Plugin współpracuje z [stop-slop-plus](https://github.com/luna-vulpo/stop-slop-plus), który przy polskim tekście oddaje pracę Polonizujowi.
