@@ -102,6 +102,8 @@ uchyla. Macierz reguł, profile, ustawienia i przykłady: `references/style.md`.
 3. Oznaczyć fragmenty chronione (kod, liczby, przywołania, cytaty, nazwy pól).
 4. Rozstrzygnąć, które zdania są poleceniem, a które opisem — od tego zależą reguły 1–3.
 5. Przejść reguły nadrzędne 1–14 w wersji ustalonej przez styl, potem wzorce Miodkuja (`references/polish-patterns.md`).
+   Następnie wzorce gatunkowe z `references/reguly-gatunkowe.md`: sekcja gatunku tekstu
+   i sekcje przekrojowe.
 6. Drugie przejście: rytm generowany, mgła urzędowa, kalki, ogólniki, nadmiar półpauz.
 7. Kontrola jakości: `references/eval.md`, lista kontrolna z `references/nadpisania.md`
    i lista kontrolna stylu z `references/style.md`.
@@ -143,6 +145,8 @@ gdy brzmi wiarygodnie.
   `nadpisania.md`** (zwracanie się wprost, ograniczanie strony biernej).
 - `references/voice-calibration.md` — przy tekstach osobistych, marketingowych i publicystyce.
 - `references/examples.md` — pary przed/po z Miodkuja.
+- `references/reguly-gatunkowe.md` — 373 wzorce dla 47 gatunków tekstu, z wyjątkami;
+  ustępują `nadpisania.md` i `style.md`.
 
 ## Częste błędy
 
