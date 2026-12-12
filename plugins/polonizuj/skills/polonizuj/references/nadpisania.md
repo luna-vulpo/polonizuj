@@ -7,7 +7,7 @@ tekście, który da się podzielić na polecenia i opisy. Wyjątki zależne od s
 
 ## Sprzeczności z Miodkujem i ich rozstrzygnięcie
 
-| Miodkuj (`plain-polish.md`) | Bralczykuj |
+| Miodkuj (`plain-polish.md`) | Polonizuj |
 | --- | --- |
 | „Address the reader directly when appropriate.” | Wprost tylko w poleceniu (tryb rozkazujący). Opis bez drugiej osoby. |
 | „Signals to reduce: passive constructions, impersonal forms.” | W opisie strona bierna i „należy” **mają pierwszeństwo** przed formą z „się”. Ograniczać wolno wyłącznie łańcuchy ciężkie („zostaje dokonane”, „jest realizowane”). |

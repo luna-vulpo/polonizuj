@@ -1,11 +1,11 @@
 ---
-name: bralczykuj
-description: Redakcja polskiego tekstu według Miodkuja, uzupełniona o reguły użytkownika — rozkaźnik w poleceniach, strona bierna i „należy” w opisach, bez zbędnych zaimków wskazujących, bez „być”, „nikt” i „po cichu”, dokument nigdy jako podmiot czynności. Używać przy każdym polskim tekście interfejsu, pomocy, komunikatów, dokumentów i protokołów; przy prośbach „bralczykuj”, „popraw styl”, „napisz po ludzku”, „usuń slop”, „uprość”.
+name: polonizuj
+description: Redakcja polskiego tekstu według Miodkuja, uzupełniona o reguły użytkownika — rozkaźnik w poleceniach, strona bierna i „należy” w opisach, bez zbędnych zaimków wskazujących, bez „być”, „nikt” i „po cichu”, dokument nigdy jako podmiot czynności. Używać przy każdym polskim tekście interfejsu, pomocy, komunikatów, dokumentów i protokołów; przy prośbach „polonizuj”, „popraw styl”, „napisz po ludzku”, „usuń slop”, „uprość”.
 ---
 
-# Bralczykuj
+# Polonizuj
 
-Bralczykuj to Miodkuj z regułami użytkownika położonymi na wierzch. Rdzeń, tryby, przebieg
+Polonizuj to Miodkuj z regułami użytkownika położonymi na wierzch. Rdzeń, tryby, przebieg
 pracy i kontrola jakości pochodzą z Miodkuja (`references/`). Reguły z sekcji „Reguły
 nadrzędne” i plik `references/nadpisania.md` **wygrywają z każdym plikiem Miodkuja**, gdy
 mówią co innego.

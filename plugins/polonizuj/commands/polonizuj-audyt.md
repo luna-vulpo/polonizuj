@@ -3,7 +3,7 @@ description: Wskaż wady polskiego tekstu bez przepisywania (tryb audytu)
 argument-hint: "[styl=interfejs|instruktarz|urzędowy|dokumentacja] [ustawienia] <tekst albo ścieżka pliku>"
 ---
 
-Użyj skilla `bralczykuj` w trybie **audytu** na: $ARGUMENTS
+Użyj skilla `polonizuj` w trybie **audytu** na: $ARGUMENTS
 
 Gdy $ARGUMENTS zaczyna się od `styl=…` lub innych par `klucz=wartość` (`limit=`, `limit_opis=`, `forma=`, `numeracja=`, `zdanie=`, `kropka=`, `terminy=`), potraktuj je jako wybór stylu i ustawienia według `references/style.md`, a resztę jako tekst. Bez `styl=` rozpoznaj styl według sekcji „Rozpoznawanie”.
 
