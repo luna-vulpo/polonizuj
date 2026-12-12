@@ -6,25 +6,12 @@ Reguły powstały przy redakcji tekstów interfejsu, pomocy i dokumentów aplika
 
 Od wersji 1.1.5 plugin ma też wzorce gatunkowe: 373 reguły dla 47 rodzajów tekstu, od pisma urzędowego po powieść.
 
-Do wersji 1.1.5 plugin nazywał się Bralczykuj.
-
 ## Instalacja
 
 ```
 /plugin marketplace add luna-vulpo/polonizuj
 /plugin install polonizuj@polonizuj
 ```
-
-Przejście z Bralczykuja:
-
-```
-/plugin uninstall bralczykuj@bralczykuj
-/plugin marketplace remove bralczykuj
-/plugin marketplace add luna-vulpo/polonizuj
-/plugin install polonizuj@polonizuj
-```
-
-Stary adres `github.com/luna-vulpo/bralczykuj` przekierowuje do tego repozytorium.
 
 ## Użycie
 
