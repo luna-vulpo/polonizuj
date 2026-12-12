@@ -4,12 +4,27 @@ Plugin Claude Code do redakcji polskiego tekstu. Rdzeniem jest [Miodkuj](https:/
 
 Reguły powstały przy redakcji tekstów interfejsu, pomocy i dokumentów aplikacji technicznej, stąd przykłady z instalacji elektrycznych. Przy liście, felietonie czy tekście naukowym działają tylko tam, gdzie nie łamią rejestru źródła.
 
+Od wersji 1.1.5 plugin ma też wzorce gatunkowe: 373 reguły dla 47 rodzajów tekstu, od pisma urzędowego po powieść.
+
+Do wersji 1.1.5 plugin nazywał się Bralczykuj.
+
 ## Instalacja
 
 ```
 /plugin marketplace add luna-vulpo/polonizuj
 /plugin install polonizuj@polonizuj
 ```
+
+Przejście z Bralczykuja:
+
+```
+/plugin uninstall bralczykuj@bralczykuj
+/plugin marketplace remove bralczykuj
+/plugin marketplace add luna-vulpo/polonizuj
+/plugin install polonizuj@polonizuj
+```
+
+Stary adres `github.com/luna-vulpo/bralczykuj` przekierowuje do tego repozytorium.
 
 ## Użycie
 
@@ -27,6 +42,14 @@ Styl dopasowuje reguły nadrzędne do przeznaczenia tekstu: `interfejs`, `instru
 ```
 
 Bez `styl=` styl zostaje rozpoznany z tekstu albo prośby („w stylu urzędowym”); przy niepewności działa `ogólny`, czyli zachowanie 1.0.0. Macierz reguł i profile: `references/style.md`.
+
+## Reguły gatunkowe (od 1.1.5)
+
+Plik `references/reguly-gatunkowe.md` zawiera 373 wzorce dla 47 rodzajów tekstu, w tym pisma urzędowego, procesowego, e-maila, CV, tekstu interfejsu, artykułu naukowego, reportażu, powieści i scenariusza. Do tego dochodzą sekcje przekrojowe: gramatyka, ortografia, interpunkcja, słownictwo, formy adresatywne i hiperpoprawność.
+
+Każdy wzorzec ma poprawkę i wyjątek, czyli sytuację, w której wzorca się nie poprawia. Wzorce pochodzą z polskich źródeł (PWN, RJP, WSJP, NCK, standard prostego języka). Sprawdzili je trzej recenzenci, a sporne przypadki zostały sprawdzone w korpusie NKJP. Dopisek „uwaga stylistyczna” albo „sugestia” oznacza propozycję, nie błąd.
+
+Wzorce gatunkowe ustępują regułom nadrzędnym i stylom.
 
 ## Reguły nadrzędne w skrócie
 
@@ -57,6 +80,7 @@ plugins/polonizuj/
   skills/polonizuj/SKILL.md
   skills/polonizuj/references/nadpisania.md     reguły nadrzędne
   skills/polonizuj/references/style.md          style i macierz reguł
+  skills/polonizuj/references/reguly-gatunkowe.md  wzorce dla 47 rodzajów tekstu
   skills/polonizuj/references/*.md              pliki Miodkuja 2.1.1 bez zmian
 ```
 
