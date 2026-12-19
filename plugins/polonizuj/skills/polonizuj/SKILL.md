@@ -134,7 +134,8 @@ należy przeczytać `references/sklad.md` i:
    sieroty, dzielenie wyrazów i język polski.
 2. Ustawić w narzędziu składu (LaTeX, Typst, CSS, `reference.odt`) parametry z sekcji
    „Wdrożenie” w `references/sklad.md`.
-3. Po wygenerowaniu przejrzeć wynik według listy kontrolnej składu.
+3. Po wygenerowaniu PDF uruchomić `python3 scripts/sklad.py --sprawdz-pdf <plik.pdf>`
+   i poprawić wskazane miejsca, a resztę przejrzeć według listy kontrolnej składu.
 
 ## Typografia
 
