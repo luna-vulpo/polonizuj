@@ -73,6 +73,8 @@ Kolejność odpowiada wadze. Szczegóły, przykłady i wyjątki: `references/nad
     kończy wiersza; liczba nie łamie się w środku ani nie odrywa od jednostki; duże wartości
     z przedrostkiem (`334 kJ/kg`, nie `334 000 J/kg`); wzór z dzieleniem z kreską ułamkową
     i bez łamania w środku; opis wzoru, który się nie mieści, w całości w drugim wierszu.
+    Pełne reguły (sierotki, połączenia nierozdzielne, bękarty, dzielenie wyrazów, znaki):
+    `references/sklad.md`.
 
 Przy tekście interfejsu, pomocy i dokumentów reguły 1–15 stosuje się zawsze, z wyjątkami
 ustalonymi przez styl. Przy innym gatunku (list, felieton, tekst naukowy) — tylko tam, gdzie
@@ -122,6 +124,18 @@ zatwierdzeniu przez użytkownika nowych brzmień, które powtarzają się w proj
 błędów, stany puste, opisy usuwania), należy je dopisać do słownika. Bez pliku słownika —
 zaproponować jego założenie przy pierwszym większym przeglądzie.
 
+## Generowanie PDF i ODT
+
+Gdy wynikiem zadania jest PDF, ODT albo inny dokument łamany na strony, po redakcji tekstu
+należy przeczytać `references/sklad.md` i:
+
+1. Uruchomić `python3 scripts/sklad.py <plik>` na źródle przed składem (Markdown, HTML,
+   Typst, LaTeX) albo na gotowym ODT — wstawia twarde spacje, a w ODT ustawia wdowy,
+   sieroty, dzielenie wyrazów i język polski.
+2. Ustawić w narzędziu składu (LaTeX, Typst, CSS, `reference.odt`) parametry z sekcji
+   „Wdrożenie” w `references/sklad.md`.
+3. Po wygenerowaniu przejrzeć wynik według listy kontrolnej składu.
+
 ## Typografia
 
 Cudzysłowy polskie („…”), półpauza z odstępami między członami zdania, łącznik w złożeniach
@@ -143,6 +157,9 @@ gdy brzmi wiarygodnie.
   z Miodkujem i lista kontrolna. **Czytać zawsze.**
 - `references/polish-patterns.md` — wzorce sztucznej polszczyzny i zabezpieczenia przed
   fałszywym alarmem.
+- `references/sklad.md` — skład PDF i ODT: sierotki, połączenia nierozdzielne, bękarty,
+  dzielenie wyrazów, ustawienia LaTeX/Typst/CSS/LibreOffice. **Czytać przy każdym PDF i ODT.**
+- `scripts/sklad.py` — wstawia twarde spacje i ustawia style akapitów ODT.
 - `references/eval.md` — kontrola jakości po każdej edycji i audycie.
 - `references/registers.md` — zachowanie zależne od gatunku.
 - `references/plain-polish.md` — prosta polszczyzna; **dwie jej zasady uchyla

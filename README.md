@@ -38,6 +38,14 @@ Każdy wzorzec ma poprawkę i wyjątek, czyli sytuację, w której wzorca się n
 
 Wzorce gatunkowe ustępują regułom nadrzędnym i stylom.
 
+## Skład PDF i ODT (od 1.3.0)
+
+Przy dokumencie łamanym na strony skill czyta `references/sklad.md`: sierotki, połączenia nierozdzielne (liczba z jednostką, data, numer), bękarty i szewce, dzielenie wyrazów według RJP 2024 oraz ustawienia LaTeX-a, Typsta, CSS i LibreOffice. Skrypt `scripts/sklad.py` wstawia twarde spacje w Markdown, HTML, Typst i LaTeX, a w ODT dodatkowo ustawia kontrolę wdów i sierot, dzielenie wyrazów i język polski.
+
+```bash
+python3 plugins/polonizuj/skills/polonizuj/scripts/sklad.py dokument.odt
+```
+
 ## Reguły nadrzędne w skrócie
 
 1. Polecenie dla czytelnika w trybie rozkazującym.
@@ -68,6 +76,8 @@ plugins/polonizuj/
   skills/polonizuj/references/nadpisania.md     reguły nadrzędne
   skills/polonizuj/references/style.md          style i macierz reguł
   skills/polonizuj/references/reguly-gatunkowe.md  wzorce dla 47 rodzajów tekstu
+  skills/polonizuj/references/sklad.md          skład PDF i ODT
+  skills/polonizuj/scripts/sklad.py             twarde spacje, style akapitów ODT
   skills/polonizuj/references/*.md              pliki Miodkuja 2.1.1 bez zmian
 ```
 

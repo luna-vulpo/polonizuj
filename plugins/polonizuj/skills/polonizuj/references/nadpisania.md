@@ -183,6 +183,8 @@ zasobów i w czacie reguła dotyczy tylko zapisu znaków, nie łamania.
 - Wzór nie łamie się w środku. Gdy wzór z opisem nie mieści się w wierszu, cały opis
   przechodzi do drugiego wiersza; gdy komórka ma kilka wzorów, każdy stoi w osobnym wierszu.
 - Symbol i półpauza w objaśnieniu (`N – nacisk`) zostają w jednym wierszu.
+- Pełne reguły i ustawienia narzędzi składu: `sklad.md`; twarde spacje wstawia
+  `scripts/sklad.py`.
 
 ## Lista kontrolna (po każdej edycji, obok `eval.md`)
 
