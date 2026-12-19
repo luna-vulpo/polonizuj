@@ -44,7 +44,13 @@ Przy dokumencie łamanym na strony skill czyta `references/sklad.md`: sierotki, 
 
 ```bash
 python3 plugins/polonizuj/skills/polonizuj/scripts/sklad.py dokument.odt
+python3 plugins/polonizuj/skills/polonizuj/scripts/sklad.py --sprawdz-pdf dokument.pdf
 ```
+
+Od 1.4.0 `--sprawdz-pdf` sprawdza gotowy PDF: wypisuje z numerem strony każdy wyraz
+jednoliterowy, krótki przyimek, skrót albo inicjał na końcu wiersza oraz liczbę oddzieloną od
+jednostki lub daty. Odróżnia przeniesienie wyrazu od wiszącego przyimka. Wymaga `pdftotext`
+(poppler-utils).
 
 ## Reguły nadrzędne w skrócie
 
@@ -77,7 +83,7 @@ plugins/polonizuj/
   skills/polonizuj/references/style.md          style i macierz reguł
   skills/polonizuj/references/reguly-gatunkowe.md  wzorce dla 47 rodzajów tekstu
   skills/polonizuj/references/sklad.md          skład PDF i ODT
-  skills/polonizuj/scripts/sklad.py             twarde spacje, style akapitów ODT
+  skills/polonizuj/scripts/sklad.py             twarde spacje, style akapitów ODT, kontrola PDF
   skills/polonizuj/references/*.md              pliki Miodkuja 2.1.1 bez zmian
 ```
 

@@ -97,6 +97,7 @@ python3 scripts/sklad.py tekst.md            # U+00A0 w Markdown/HTML/Typst/TXT
 python3 scripts/sklad.py tekst.tex           # ~ w LaTeX-u
 python3 scripts/sklad.py dokument.odt        # treść + style akapitów ODT
 python3 scripts/sklad.py --sprawdz plik      # tylko liczba miejsc do poprawy
+python3 scripts/sklad.py --sprawdz-pdf dokument.pdf   # kontrola łamania w gotowym PDF
 ```
 
 Skrypt pomija bloki kodu, znaczniki i wzory `$…$`. Separatorów tysięcy w liczbach 4-cyfrowych
@@ -141,9 +142,30 @@ Powtórzenia łącznika CSS nie wymusi.
 - pandoc: ustawienia akapitów w `reference.odt` (`--reference-doc`), twarde spacje — skryptem
   w Markdown przed konwersją albo w ODT po niej.
 
+## Kontrola gotowego PDF
+
+`--sprawdz-pdf` czyta wiersze i ich współrzędne przez `pdftotext -bbox-layout` (pakiet
+poppler-utils) i wypisuje każde złamanie z numerem strony:
+
+- jednoliterowy wyraz, krótki przyimek albo spójnik, skrót lub inicjał na końcu wiersza;
+- liczba oddzielona od jednostki, dzień od miesiąca, miesiąc od roku.
+
+Kod wyjścia to 1, gdy coś znaleziono, więc tryb nadaje się do skryptu budującego.
+
+Dwa przypadki skrypt przepuszcza, bo nie są błędem składu:
+
+- **Przeniesienie wyrazu** („na-rzędzie”). pdftotext gubi niekiedy łącznik i zostawia na końcu
+  wiersza samo „na”. W akapicie justowanym taki wiersz kończy się wyraźnie przed prawym
+  marginesem, bo miejsce zajmuje niewidoczny łącznik. Gdy geometria nie rozstrzyga (blok
+  dwuwierszowy), skrypt sprawdza, czy sklejenie z następnym wierszem daje wyraz z tego dokumentu.
+- **Nagłówek działu indeksu** („A”) i liczebnik rzymski po dwukropku („film: I”).
+
+Rzadki przenoszony wyraz w bardzo krótkim bloku może dać fałszywy alarm; wtedy wystarczy
+rzut oka na wskazaną stronę.
+
 ## Lista kontrolna składu
 
-- Czy żaden wyraz jednoliterowy, skrót ani inicjał nie kończy wiersza?
+- Czy żaden wyraz jednoliterowy, skrót ani inicjał nie kończy wiersza? (`--sprawdz-pdf`)
 - Czy liczba trzyma się jednostki, daty i numeru, a grupy tysięcy się nie rozdzielają?
 - Czy nie ma bękartów, szewców ani tytułu na dole strony?
 - Czy dzielenie zostawia co najmniej 2 litery i nie trafia w liczbę, skrótowiec ani kod?

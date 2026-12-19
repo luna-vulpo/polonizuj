@@ -5,13 +5,16 @@ Użycie:
   sklad.py plik.md|plik.txt|plik.html|plik.typ|plik.tex [-o wynik]   # wstawia U+00A0 (w .tex: ~)
   sklad.py dokument.odt [-o wynik.odt]                                # treść + style akapitów
   sklad.py --sprawdz plik                                             # tylko raport, bez zmian
+  sklad.py --sprawdz-pdf dokument.pdf                                 # kontrola gotowego PDF (wymaga pdftotext)
 
 Skrypt nie zmienia słów, tylko spacje między nimi (i ustawienia stylów w ODT).
 Bloki kodu w Markdown (``` … ```, `…`) oraz znaczniki HTML/XML zostają nietknięte.
 """
 import argparse
 import re
+import html
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -112,13 +115,122 @@ def popraw_odt(src: Path, dst: Path, licznik: dict, tylko_raport: bool) -> None:
         shutil.move(tmp.name, dst)
 
 
+# --- Kontrola gotowego PDF -------------------------------------------------------------
+# Wiersze odczytuje pdftotext (poppler-utils), strony rozdziela znak \f. Szuka miejsc, w których
+# skład złamał wiersz tam, gdzie zabraniają tego reguły 1 i 2 z references/sklad.md.
+
+KONIEC_WIERSZA = [
+    ("sierotka-1", re.compile(rf"(?:^|\s)[„(\"]*([{JEDNOLITEROWE}])$")),
+    ("sierotka-2", re.compile(rf"(?:^|\s)[„(\"]*({KROTKIE_RE}|{KROTKIE_RE.title()})$")),
+    ("skrot", re.compile(rf"(?:^|\s)({SKROTY})$")),
+    ("inicjal", re.compile(r"(?:^|\s)((?:[A-ZĄĆĘŁŃÓŚŹŻ]\.){1,3})$")),
+]
+POCZATEK_WIERSZA = [
+    ("jednostka", re.compile(rf"^(?:{JEDNOSTKI})(?![\wąćęłńóśźż])"), re.compile(r"\d$")),
+    ("data", re.compile(rf"^(?:{MIESIACE})\b"), re.compile(r"(?:^|\s)\d{1,2}$")),
+    ("data-rok", re.compile(r"^\d{4}\b"), re.compile(rf"(?:^|\s)(?:{MIESIACE})$")),
+]
+
+
+def wiersze_pdf(pdf: Path) -> list:
+    """Zwraca strony jako listy wierszy (tekst, prawa krawędź ostatniego słowa, margines bloku; pt)."""
+    if not shutil.which("pdftotext"):
+        sys.exit("Brak pdftotext: zainstaluj poppler-utils (apt install poppler-utils, brew install poppler).")
+    out = subprocess.run(["pdftotext", "-enc", "UTF-8", "-bbox-layout", str(pdf), "-"],
+                         capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    strony = []
+    for strona in re.findall(r"<page\b.*?</page>", out, re.S):
+        wiersze = []
+        for blok in re.findall(r"<block\b.*?</block>", strona, re.S):
+            wb = []
+            for linia in re.findall(r"<line\b[^>]*>(.*?)</line>", blok, re.S):
+                slowa = re.findall(r'<word\b[^>]*xMax="([\d.]+)"[^>]*>([^<]*)</word>', linia)
+                if slowa:
+                    tekst = " ".join(html.unescape(s) for _, s in slowa).replace(NBSP, " ")
+                    wb.append([tekst, float(slowa[-1][0]), 0.0])
+            # prawy margines bloku: najdalsza krawędź wiersza zakończonego literą
+            # (interpunkcja wysuwa się poza margines, łącznik przeniesienia go nie osiąga)
+            krawedz = max((x for tx, x, _ in wb if tx[-1:].isalpha()), default=0.0)
+            for w in wb:
+                w[2] = krawedz
+            wiersze.extend(wb)
+        # margines strony; blok wyraźnie węższy (wcięcie, cytat) zachowuje własny
+        strona_krawedz = max((w[2] for w in wiersze), default=0.0)
+        for w in wiersze:
+            if w[2] > strona_krawedz - 3:
+                w[2] = strona_krawedz
+        strony.append([tuple(w) for w in wiersze])
+    return strony
+
+
+def przeniesienie(w: tuple, nast: str, krawedz: float) -> bool:
+    """Czy krótki wyraz na końcu wiersza to w istocie początek przeniesienia („na-rzędzie”).
+
+    pdftotext gubi niekiedy łącznik dzielenia. W akapicie justowanym wiersz z przeniesieniem
+    kończy się wtedy wyraźnie przed prawym marginesem (miejsce zajmuje niewidoczny łącznik),
+    a wiersz zakończony prawdziwym przyimkiem — na marginesie."""
+    if nast[:1].isalpha() and not nast[:1].islower():
+        return False
+    return krawedz - 6 < w[1] < krawedz - 0.5
+
+
+def sprawdz_pdf(pdf: Path, licznik: dict, limit: int = 30) -> list:
+    znalezione = []
+    strony = wiersze_pdf(pdf)
+    # słownik wyrazów dokumentu: drugi sprawdzian przeniesienia, gdy geometria nie rozstrzyga
+    slownik = {s.lower() for st in strony for tx, *_ in st for s in re.findall(r"[^\W\d_]{4,}", tx)}
+    for nr, s in enumerate(strony, 1):
+        for i, w in enumerate(s):
+            if i + 1 >= len(s):
+                continue
+            tekst, nast = w[0], s[i + 1][0].lstrip()
+            for nazwa, wzor in KONIEC_WIERSZA:
+                m = wzor.search(tekst)
+                if not m:
+                    continue
+                if nazwa == "sierotka-2":
+                    pierwsze = re.match(r"[^\W\d_]+", nast)
+                    if przeniesienie(w, nast, w[2]) or (
+                            pierwsze and nast[:1].islower()
+                            and (m.group(1) + pierwsze.group(0)).lower() in slownik):
+                        break
+                # sama litera w wierszu (nagłówek działu indeksu) albo liczebnik rzymski
+                # po dwukropku lub przecinku („film: I”) to nie spójnik
+                if nazwa == "sierotka-1" and (tekst.strip() == m.group(1)
+                                              or re.search(r"[:,;]\s*I$", tekst)):
+                    break
+                # inicjał tylko przed nazwiskiem; „sytuacja I.” na końcu zdania przepuszcza
+                if nazwa == "inicjal" and not re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]", nast):
+                    break
+                licznik[nazwa] = licznik.get(nazwa, 0) + 1
+                znalezione.append((nr, nazwa, f"{tekst[-40:]} ⏎ {nast[:30]}"))
+                break
+            for nazwa, wzor, przed in POCZATEK_WIERSZA:
+                if wzor.search(nast) and przed.search(tekst):
+                    licznik[nazwa] = licznik.get(nazwa, 0) + 1
+                    znalezione.append((nr, nazwa, f"{tekst[-40:]} ⏎ {nast[:30]}"))
+    for nr, nazwa, kontekst in znalezione[:limit]:
+        print(f"  s. {nr}, {nazwa}: {kontekst}", file=sys.stderr)
+    if len(znalezione) > limit:
+        print(f"  … i {len(znalezione) - limit} kolejnych", file=sys.stderr)
+    return znalezione
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("plik", type=Path)
     p.add_argument("-o", "--wynik", type=Path, help="plik wynikowy (domyślnie nadpisuje źródło)")
     p.add_argument("--sprawdz", action="store_true", help="tylko policz miejsca do poprawy")
+    p.add_argument("--sprawdz-pdf", action="store_true",
+                   help="sprawdź łamanie wierszy w gotowym PDF (sierotki, rozdzielone daty i jednostki)")
     a = p.parse_args()
     licznik: dict = {}
+    if a.sprawdz_pdf:
+        znalezione = sprawdz_pdf(a.plik, licznik)
+        print(f"Złamania do poprawy: {len(znalezione)}", file=sys.stderr)
+        for k, v in sorted(licznik.items()):
+            print(f"  {k}: {v}", file=sys.stderr)
+        return 1 if znalezione else 0
     dst = a.wynik or a.plik
     if a.plik.suffix.lower() == ".odt":
         popraw_odt(a.plik, dst, licznik, a.sprawdz)
