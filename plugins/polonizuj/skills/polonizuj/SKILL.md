@@ -69,8 +69,12 @@ Kolejność odpowiada wadze. Szczegóły, przykłady i wyjątki: `references/nad
     i podobne znikają, gdy z poprzedniego zdania albo członu jasno wynika, o co chodzi:
     „Pole daty puste. Uzupełnij w karcie”, nie „Uzupełnij je w karcie”. Zaimek zostaje, gdy
     bez niego zdanie jest niegramatyczne albo ma dwa możliwe odniesienia.
+15. **Skład tekstu łamanego (PDF, druk).** Jednoliterowy spójnik ani krótki przyimek nie
+    kończy wiersza; liczba nie łamie się w środku ani nie odrywa od jednostki; duże wartości
+    z przedrostkiem (`334 kJ/kg`, nie `334 000 J/kg`); wzór z dzieleniem z kreską ułamkową
+    i bez łamania w środku; opis wzoru, który się nie mieści, w całości w drugim wierszu.
 
-Przy tekście interfejsu, pomocy i dokumentów reguły 1–14 stosuje się zawsze, z wyjątkami
+Przy tekście interfejsu, pomocy i dokumentów reguły 1–15 stosuje się zawsze, z wyjątkami
 ustalonymi przez styl. Przy innym gatunku (list, felieton, tekst naukowy) — tylko tam, gdzie
 nie łamią rejestru źródła (`references/registers.md`).
 

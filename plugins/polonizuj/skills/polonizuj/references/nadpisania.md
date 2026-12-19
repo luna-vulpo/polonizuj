@@ -158,6 +158,32 @@ rozbija frazę stałą.
 
 Zaimek zostaje, gdy bez niego zdanie jest niegramatyczne albo niejednoznaczne.
 
+### 15. Skład tekstu łamanego (PDF, druk, ściągawki)
+
+Dotyczy tekstu, który ktoś łamie na wiersze: PDF, wydruk, plansza, ściągawka. W kodzie
+zasobów i w czacie reguła dotyczy tylko zapisu znaków, nie łamania.
+
+| Źle | Dobrze |
+| --- | --- |
+| przyimek „w” na końcu wiersza, rzeczownik w następnym | `w` związane ze słowem po nim spacją nierozdzielającą |
+| `334 ⏎ 000 J/kg` | `334 kJ/kg` – liczba w całości, spięta z jednostką |
+| `2 260 000 J/kg`, `20 000 Hz`, `1 kWh = 3 600 000 J` | `2,26 MJ/kg`, `20 kHz`, `1 kWh = 3,6 MJ` |
+| `v = s / t` w jednej linii | `v` równe ułamkowi z kreską ułamkową (s nad t) |
+| wzór złamany na znaku mnożenia: `m · g ⏎ · h` | wzór jako całość w jednym wierszu |
+| `(t – czas` na końcu wiersza, `grzania)` w następnym | cały opis w nawiasie przeniesiony do drugiego wiersza |
+
+- Jednoliterowych spójników i przyimków (`a, i, o, u, w, z`) ani krótkich przyimków
+  (`do, na, od, po, ze, we, za, przy, pod, nad, bez`) nie zostawia się na końcu wiersza.
+- Liczby nie łamie się w środku (grupy tysięcy) ani nie oddziela od jednostki;
+  znak `≈`, `=`, `<` wiąże się z liczbą po nim.
+- Duże i małe wartości zapisuje się z przedrostkiem jednostki (k, M, m, µ) zamiast
+  długiego ciągu zer.
+- Wzór z dzieleniem ma kreskę ułamkową, gdy narzędzie składu ją umożliwia (Typst, LaTeX,
+  Word); ukośnik zostaje w zwykłym tekście i w jednostkach (`m/s`).
+- Wzór nie łamie się w środku. Gdy wzór z opisem nie mieści się w wierszu, cały opis
+  przechodzi do drugiego wiersza; gdy komórka ma kilka wzorów, każdy stoi w osobnym wierszu.
+- Symbol i półpauza w objaśnieniu (`N – nacisk`) zostają w jednym wierszu.
+
 ## Lista kontrolna (po każdej edycji, obok `eval.md`)
 
 - Czy każde polecenie ma rozkaźnik i zaczyna się od czasownika?
@@ -177,5 +203,8 @@ Zaimek zostaje, gdy bez niego zdanie jest niegramatyczne albo niejednoznaczne.
   oddziela człony zdania, a łącznik bez odstępów łączy człony wyrazu (`L-N`, `PN-EN`)?
   Czy przed jednostką i po liczbie stoi spacja (`25 A`, `0,4 s`), a w kodzie zasobów
   nierozdzielająca, jeśli projekt jej używa?
+- W tekście łamanym: czy żaden jednoliterowy spójnik ani krótki przyimek nie kończy
+  wiersza, liczba nie jest rozdzielona ani oderwana od jednostki, duże wartości mają
+  przedrostek, wzory z dzieleniem mają kreskę ułamkową, a wzór nie łamie się w środku?
 - Czy brzmienia zgadzają się ze słownikiem przyjętych brzmień projektu (`brzmienia.md`)?
 - Czy fakty, liczby, przywołania, nazwy pól i wstawki `$…` zostały dosłownie?
